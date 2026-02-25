@@ -1,0 +1,165 @@
+{% extends 'Base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ======= SERVICES SECTION ======= -->
+<style>
+    body {
+        background-color: #f3e5f5;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .services-section {
+        padding: 80px 0;
+        background-color: #ede7f6;
+        text-align: center;
+    }
+
+    .services-section h2 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #512da8;
+        margin-bottom: 50px;
+    }
+
+    .services-section h2 span {
+        color: #7e57c2;
+    }
+
+    .services-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .service-box {
+        background-color: #fff;
+        border: 2px solid #d1c4e9;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        padding: 30px 20px;
+    }
+
+    .service-box:hover {
+        transform: translateY(-5px);
+        border-color: #9575cd;
+        box-shadow: 0 8px 20px rgba(81, 45, 168, 0.2);
+    }
+
+    .service-box img {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 20px;
+    }
+
+    .service-box h4 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #4527a0;
+        margin-bottom: 15px;
+    }
+
+    .book-btn {
+        background-color: transparent;
+        color: #512da8;
+        border: 2px solid #9575cd;
+        padding: 8px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .book-btn:hover {
+        background-color: #7e57c2;
+        color: #fff;
+        border-color: #7e57c2;
+    }
+</style>
+
+<section class="services-section">
+    <div class="container">
+        <h2>Our <span>Services</span></h2>
+
+        <div class="services-container">
+            <div class="service-box">
+                <img src="{% static 'images/s1.png' %}" alt="Computer Repair">
+                <h4>Computer Repair</h4>
+                <a href="{% url 'book' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="service-box">
+                <img src="{% static 'images/s2.png' %}" alt="Laptop Repair">
+                <h4>Laptop Repair</h4>
+                <a href="{% url 'book' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="service-box">
+                <img src="{% static 'images/s3.png' %}" alt="Smartphone Repair">
+                <h4>Smartphone Repair</h4>
+                <a href="{% url 'book' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="service-box">
+                <img src="{% static 'images/s4.png' %}" alt="Tablet Repair">
+                <h4>Tablet Repair</h4>
+                <a href="{% url 'book' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="service-box">
+                <img src="{% static 'images/s5.png' %}" alt="Smartwatch Repair">
+                <h4>Smartwatch Repair</h4>
+                <a href="{% url 'book' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="service-box">
+                <img src="{% static 'images/s6.png' %}" alt="Game Console Repair">
+                <h4>Game Console Repair</h4>
+                <a href="{% url 'book' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="service-box">
+                <img src="{% static 'images/s7.png' %}" alt="Printer Repair">
+                <h4>Printer Repair</h4>
+                <a href="{% url 'book' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="service-box">
+                <img src="{% static 'images/s8.png' %}" alt="Network Setup">
+                <h4>Network Setup</h4>
+                <a href="{% url 'book' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="service-box">
+                <img src="{% static 'images/s9.png' %}" alt="Data Recovery">
+                <h4>Data Recovery</h4>
+                <a href="{% url 'book' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="service-box">
+                <img src="{% static 'images/s10.png' %}" alt="Software Installation">
+                <h4>Software Installation</h4>
+                <a href="{% url 'book' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="service-box">
+                <img src="{% static 'images/s11.png' %}" alt="Hardware Upgrade">
+                <h4>Hardware Upgrade</h4>
+                <a href="{% url 'book' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="service-box">
+                <img src="{% static 'images/s12.png' %}" alt="Multimedia Repair">
+                <h4>Multimedia Repair</h4>
+                <a href="{% url 'book' %}" class="book-btn">Book Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

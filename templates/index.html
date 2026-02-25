@@ -1,0 +1,54 @@
+{% extends "Base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Hero Section -->
+<section style="background: linear-gradient(to right, #e8d7ff, #f4eaff); color: #4b0082; padding: 100px 0; text-align: center;">
+  <div class="container">
+    <h1 style="font-size: 52px; font-weight: bold;">Why Fix It Yourself?</h1>
+    <h2 style="font-size: 40px; font-weight: bold; color: #5e2ea3;">Leave It To The Pros ⚡</h2>
+    <p style="font-size: 18px; color: #5a4b6e; margin-top: 15px; max-width: 700px; margin-left: auto; margin-right: auto;">
+      Our technicians are highly courteous and trained with multiple years of experience.
+      We use the highest quality spare parts for all our jobs to ensure perfection and safety.
+    </p>
+    <a href="{% url 'services' %}" style="background-color:#7b3fe4; color:white; padding:14px 35px; border-radius:8px; text-decoration:none; display:inline-block; margin-top:30px;">
+      Get Started
+    </a>
+  </div>
+</section>
+
+<!-- Our Expert Team Section -->
+<section style="padding:90px 0; background:linear-gradient(to top, #f5ecff, #ffffff);">
+  <div class="container" style="max-width:1100px; margin:auto; text-align:center;">
+    <h2 style="font-size:38px; color:#6a0dad; margin-bottom:50px;">Our Expert Team</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:35px;">
+      
+      <div style="background:#fff; border-radius:20px; padding:30px; box-shadow:0 6px 15px rgba(0,0,0,0.08);">
+        <img src="{% static 'images/team.jpg' %}" alt="Karan" style="width:130px; height:130px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+        <h3 style="color:#6a0dad; font-size:22px;">Yogesh</h3>
+        <p style="color:#555;">Lead Technician</p>
+      </div>
+
+      <div style="background:#fff; border-radius:20px; padding:30px; box-shadow:0 6px 15px rgba(0,0,0,0.08);">
+        <img src="{% static 'images/team.jpg' %}" alt="Riya" style="width:130px; height:130px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+        <h3 style="color:#6a0dad; font-size:22px;">Bhavyashree</h3>
+        <p style="color:#555;">Customer Support</p>
+      </div>
+
+      <div style="background:#fff; border-radius:20px; padding:30px; box-shadow:0 6px 15px rgba(0,0,0,0.08);">
+        <img src="{% static 'images/team.jpg' %}" alt="Amit" style="width:130px; height:130px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+        <h3 style="color:#6a0dad; font-size:22px;">Rahmathulla Khan</h3>
+        <p style="color:#555;">Electrical Specialist</p>
+      </div>
+
+      <div style="background:#fff; border-radius:20px; padding:30px; box-shadow:0 6px 15px rgba(0,0,0,0.08);">
+        <img src="{% static 'images/team.jpg' %}" alt="Neha" style="width:130px; height:130px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+        <h3 style="color:#6a0dad; font-size:22px;">Shahul Hameed</h3>
+        <p style="color:#555;">Service Coordinator</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

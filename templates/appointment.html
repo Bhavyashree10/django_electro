@@ -1,0 +1,77 @@
+{% extends 'Base.html' %}
+{% block content %}
+<section style="background-color:#E6E6FA; min-height:100vh; padding:40px;">
+  <div class="container">
+    <h2 style="text-align:center; color:#4B0082; font-weight:bold;">My Appointments</h2>
+    <div class="row mt-4">
+      {% for a in appointments %}
+      <div class="col-md-4 mb-4">
+        <div style="background:white; border-radius:15px; padding:20px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+          <p><b>Name:</b> {{ a.name }}</p>
+          <p><b>Service:</b> {{ a.request_type }}</p>
+          <p><b>Date:</b> {{ a.appointment_date }}</p>
+          <p><b>Status:</b> <span style="color:red;">{{ a.service_status }}</span></p>
+          <div style="text-align:center;">
+            <a href="{% url 'view_appointment' a.id %}" 
+               style="background-color:#BA55D3; color:white; padding:6px 15px; border-radius:8px; text-decoration:none; margin-right:8px;">
+               View
+            </a>
+            <a href="javascript:void(0);" 
+               onclick="showModal('{{ a.id }}')" 
+               style="background-color:#C71585; color:white; padding:6px 15px; border-radius:8px; text-decoration:none;">
+               Delete
+            </a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p style="text-align:center; width:100%;">No appointments yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- 🌸 Delete Confirmation Modal -->
+  <div id="deleteModal" 
+       style="display:none; justify-content:center; align-items:center; position:fixed; top:0; left:0; width:100%; height:100%; 
+              background:rgba(75,0,130,0.3); backdrop-filter:blur(6px); z-index:1000; opacity:0; transition:opacity 0.3s ease;">
+    <div style="background:white; padding:30px; border-radius:15px; text-align:center; width:350px; transform:scale(0.9); transition:all 0.3s ease;">
+      <h4 style="color:#4B0082;">Confirm Delete</h4>
+      <p style="margin:15px 0;">Are you sure you want to delete this appointment?</p>
+      <div style="margin-top:20px;">
+        <a id="confirmDelete" href="#" 
+           style="background-color:#C71585; color:white; padding:8px 15px; border-radius:8px; text-decoration:none; margin-right:10px;">
+           Yes, Delete
+        </a>
+        <a href="javascript:void(0);" onclick="closeModal()" 
+           style="background-color:#BA55D3; color:white; padding:8px 15px; border-radius:8px; text-decoration:none;">
+           Cancel
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🌼 Smooth Modal Script -->
+<script>
+  const modal = document.getElementById("deleteModal");
+  const confirmBtn = document.getElementById("confirmDelete");
+  const modalBox = modal.querySelector("div");
+
+  function showModal(id) {
+    confirmBtn.href = `/delete_appointment/${id}/`;
+    modal.style.display = "flex";
+    setTimeout(() => {
+      modal.style.opacity = "1";
+      modalBox.style.transform = "scale(1)";
+    }, 10);
+  }
+
+  function closeModal() {
+    modal.style.opacity = "0";
+    modalBox.style.transform = "scale(0.9)";
+    setTimeout(() => {
+      modal.style.display = "none";
+    }, 300);
+  }
+</script>
+{% endblock %}
